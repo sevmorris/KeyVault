@@ -24,8 +24,8 @@ jobs:
     #
     # xcode-27 because releases are built with Xcode 27 on the owner's Mac, and
     # the 26.3 legs never compile what ships: the macOS 27 SDK and Swift 6.4.
-    # Its image is macOS 27, the OS users move to next. GitHub calls it a public
-    # preview, with no uptime promise.
+    # Its image is macOS 27, the OS users move to next. Keep the pin at the Xcode
+    # release.sh uses, and check that the image still carries it.
     #
     # macos-26-intel because the app ships universal and nothing else runs its
     # x86_64 slice: the other legs and release.sh's tests are arm64. Intel Macs
@@ -41,7 +41,7 @@ jobs:
             xcode: '26.3'
             arch: arm64
           - os: xcode-27
-            xcode: '27.0'
+            xcode: '27.3'
             arch: arm64
           - os: macos-26-intel
             xcode: '26.3'
@@ -54,7 +54,7 @@ jobs:
         uses: maxim-lobanov/setup-xcode@v1
         with:
           # The project is objectVersion 77 (Xcode 16+) and Swift 6 mode; 26.3 is
-          # what the sibling apps pin, and 27.0 is the release toolchain on the
+          # what the sibling apps pin, and 27.3 is the release toolchain on the
           # xcode-27 leg.
           xcode-version: ${{ matrix.xcode }}
 
