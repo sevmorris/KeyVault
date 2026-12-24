@@ -33,7 +33,10 @@ INSTALLED="${INSTALL_DIR:?}/${APP_NAME:?}"
 # app unable to read the secrets it stored — on the one app where that is the
 # whole point. Pass --force when replacing it is what you actually meant.
 if [ -d "$INSTALLED" ] && [ "${1:-}" != "--force" ]; then
-    if codesign -dvv "$INSTALLED" 2>&1 | grep -q "Authority=Developer ID Application"; then
+    # Read into a variable first: under pipefail, grep -q closing the pipe early
+    # can fail codesign, and a failed pipeline here would skip the refusal.
+    SIGNATURE=$(codesign -dvv "$INSTALLED" 2>&1 || true)
+    if grep -q "Authority=Developer ID Application" <<<"$SIGNATURE"; then
         echo ""
         echo "$INSTALLED is a signed release build."
         echo "Replacing it with this local build may break its Keychain access."
